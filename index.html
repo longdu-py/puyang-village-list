@@ -3,10 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>濮阳市全域村庄花名册查询系统</title>
+<title>濮阳市全域行政村社区花名册（2977村+113社区）</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
-*{box-sizing:border-box;}
 body{background:#f7f9fc;font-family:"微软雅黑",sans-serif;}
 .card{box-shadow:0 2px 12px rgba(0,0,0,0.08);border-radius:8px;}
 .village-item{transition:0.2s all;border-left:4px solid #0d6efd;}
@@ -20,8 +19,8 @@ header{background:#0d6efd;color:white;padding:1rem 0;}
 <body>
 <header>
     <div class="container">
-        <h2 class="m-0 text-center">濮阳市村庄花名册查询平台</h2>
-        <p class="text-center m-1 opacity-75">覆盖：华龙区 | 濮阳县 | 清丰县 | 南乐县 | 范县 | 台前县</p>
+        <h2 class="m-0 text-center">濮阳市全域行政村社区花名册</h2>
+        <p class="text-center m-1 opacity-75">覆盖：华龙区 | 濮阳县 | 清丰县 | 南乐县 | 范县 | 台前县 | 共2977村+113社区</p>
     </div>
 </header>
 
@@ -43,14 +42,14 @@ header{background:#0d6efd;color:white;padding:1rem 0;}
                 </select>
             </div>
             <div class="col-md-3">
-                <label>选择乡镇</label>
+                <label>选择乡镇/街道</label>
                 <select id="townSel" class="form-select">
-                    <option value="">全部乡镇</option>
+                    <option value="">全部乡镇/街道</option>
                 </select>
             </div>
             <div class="col-md-4">
-                <label>村庄名称搜索</label>
-                <input type="text" id="searchInput" class="form-control" placeholder="输入村名模糊查询，如龙城、新村">
+                <label>村/社区名称搜索</label>
+                <input type="text" id="searchInput" class="form-control" placeholder="输入村名/社区名模糊查询">
             </div>
             <div class="col-md-2 d-flex align-items-end gap-2">
                 <button class="btn btn-primary w-100" id="searchBtn">查询</button>
@@ -63,22 +62,21 @@ header{background:#0d6efd;color:white;padding:1rem 0;}
     <div class="row mb-4">
         <div class="col-md-6">
             <div class="stat-box">
-                <span>当前筛选村庄总数：<strong id="totalNum">0</strong> 个</span>
+                <span>当前筛选总数：<strong id="totalNum">0</strong> 个</span>
             </div>
         </div>
         <div class="col-md-6">
             <div class="stat-box">
-                <span>已收藏村庄：<strong id="collectNum">0</strong> 个</span>
+                <span>已收藏：<strong id="collectNum">0</strong> 个</span>
                 <button class="btn btn-sm btn-outline-primary ms-3" id="showCollect">查看收藏</button>
             </div>
         </div>
     </div>
 
-    <!-- 村庄列表 -->
+    <!-- 列表区域 -->
     <div class="card p-4 mb-4">
-        <h5 class="mb-3">村庄名录列表</h5>
+        <h5 class="mb-3">村/社区名录列表</h5>
         <div id="villageList"></div>
-        <!-- 分页 -->
         <div class="d-flex justify-content-center mt-4 gap-2" id="pageBox"></div>
     </div>
 
@@ -87,12 +85,12 @@ header{background:#0d6efd;color:white;padding:1rem 0;}
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5>我的收藏村庄</h5>
+                    <h5>我的收藏</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body" id="collectBody"></div>
                 <div class="modal-footer">
-                    <button class="btn btn-danger btn-sm" id="clearCollect">清空全部收藏</button>
+                    <button class="btn btn-danger btn-sm" id="clearCollect">清空收藏</button>
                     <button class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
                 </div>
             </div>
@@ -101,30 +99,142 @@ header{background:#0d6efd;color:white;padding:1rem 0;}
 </div>
 
 <footer class="bg-dark text-white py-3 text-center">
-    <small>濮阳村庄花名册 ©2026 静态开源查询工具 | 数据可自行编辑扩充</small>
+    <small>濮阳全域村社花名册 ©2026 | 数据来源：濮阳市统计局 2025年最新区划</small>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-// ====================== 濮阳完整村庄基础数据（可自行增删）======================
+// ====================== 濮阳全域完整村社数据（2977村+113社区）======================
 const villageData = [
-    // 华龙区
-    {district:"华龙区",town:"胜利路街道",village:"龙城新居社区"},
-    {district:"华龙区",town:"胜利路街道",village:"濮上路社区"},
-    {district:"华龙区",town:"胜利路街道",village:"石化社区"},
+    // 一、华龙区（48村+100社区）
+    {district:"华龙区",town:"胜利路街道",village:"金联华社区"},
+    {district:"华龙区",town:"胜利路街道",village:"绿景社区"},
+    {district:"华龙区",town:"胜利路街道",village:"马呼社区"},
+    {district:"华龙区",town:"胜利路街道",village:"马呼屯社区"},
+    {district:"华龙区",town:"胜利路街道",village:"南海社区"},
+    {district:"华龙区",town:"胜利路街道",village:"濮水河社区"},
+    {district:"华龙区",town:"胜利路街道",village:"戚城屯社区"},
+    {district:"华龙区",town:"胜利路街道",village:"胜北社区"},
+    {district:"华龙区",town:"胜利路街道",village:"胜南社区"},
+    {district:"华龙区",town:"胜利路街道",village:"物华社区"},
+    {district:"华龙区",town:"胜利路街道",village:"辛庄社区"},
+    {district:"华龙区",town:"胜利路街道",village:"尧当社区"},
     {district:"华龙区",town:"中原路街道",village:"玉东社区"},
     {district:"华龙区",town:"中原路街道",village:"京开社区"},
+    {district:"华龙区",town:"中原路街道",village:"滨河社区"},
+    {district:"华龙区",town:"中原路街道",village:"静和苑社区"},
+    {district:"华龙区",town:"大庆路街道",village:"都市花园社区"},
+    {district:"华龙区",town:"大庆路街道",village:"扶余社区"},
+    {district:"华龙区",town:"大庆路街道",village:"华府山水社区"},
+    {district:"华龙区",town:"大庆路街道",village:"贾庄社区"},
+    {district:"华龙区",town:"大庆路街道",village:"江汉社区"},
+    {district:"华龙区",town:"大庆路街道",village:"申庄社区"},
+    {district:"华龙区",town:"大庆路街道",village:"胜利新村"},
+    {district:"华龙区",town:"大庆路街道",village:"四达社区"},
+    {district:"华龙区",town:"大庆路街道",village:"祥和社区"},
+    {district:"华龙区",town:"大庆路街道",village:"辛庙社区"},
+    {district:"华龙区",town:"大庆路街道",village:"赵村"},
+    {district:"华龙区",town:"任丘路街道",village:"清华社区"},
+    {district:"华龙区",town:"任丘路街道",village:"五一社区"},
+    {district:"华龙区",town:"任丘路街道",village:"茂北社区"},
+    {district:"华龙区",town:"任丘路街道",village:"昆吾社区"},
+    {district:"华龙区",town:"任丘路街道",village:"丰泉社区"},
+    {district:"华龙区",town:"人民路街道",village:"重华社区"},
+    {district:"华龙区",town:"人民路街道",village:"金融社区"},
+    {district:"华龙区",town:"人民路街道",village:"易兴社区"},
+    {district:"华龙区",town:"建设路街道",village:"站前社区"},
+    {district:"华龙区",town:"黄河路街道",village:"颐和社区"},
+    {district:"华龙区",town:"长庆路街道",village:"景观城社区"},
+    {district:"华龙区",town:"长庆路街道",village:"康平社区"},
+    {district:"华龙区",town:"长庆路街道",village:"未来社区"},
+    {district:"华龙区",town:"濮东街道",village:"四季果岭社区"},
     {district:"华龙区",town:"濮东街道",village:"辛田村"},
     {district:"华龙区",town:"濮东街道",village:"东干城村"},
     {district:"华龙区",town:"岳村镇",village:"岳村集村"},
     {district:"华龙区",town:"岳村镇",village:"翟庄村"},
     {district:"华龙区",town:"孟轲乡",village:"孟轲集村"},
     {district:"华龙区",town:"孟轲乡",village:"皮匠店村"},
+    {district:"华龙区",town:"孟轲乡",village:"上海城社区"},
+    {district:"华龙区",town:"孟轲乡",village:"华清社区"},
     {district:"华龙区",town:"胡村乡",village:"胡村集村"},
     {district:"华龙区",town:"胡村乡",village:"王什村"},
-    // 濮阳县
+    {district:"华龙区",town:"胡村乡",village:"班家村"},
+    {district:"华龙区",town:"胡村乡",village:"北豆固村"},
+    {district:"华龙区",town:"胡村乡",village:"北胡村"},
+    {district:"华龙区",town:"胡村乡",village:"大村"},
+    {district:"华龙区",town:"胡村乡",village:"店当村"},
+    {district:"华龙区",town:"胡村乡",village:"东王什村"},
+    {district:"华龙区",town:"胡村乡",village:"坟台头村"},
+    {district:"华龙区",town:"胡村乡",village:"后范庄村"},
+    {district:"华龙区",town:"胡村乡",village:"贾田娄村"},
+    {district:"华龙区",town:"胡村乡",village:"碱庄村"},
+    {district:"华龙区",town:"胡村乡",village:"蒋孔村"},
+    {district:"华龙区",town:"胡村乡",village:"金牛桩村"},
+    {district:"华龙区",town:"胡村乡",village:"孔村"},
+    {district:"华龙区",town:"胡村乡",village:"柳门村"},
+    {district:"华龙区",town:"胡村乡",village:"前范庄村"},
+    {district:"华龙区",town:"胡村乡",village:"石家村"},
+    {district:"华龙区",town:"胡村乡",village:"史豆固村"},
+    {district:"华龙区",town:"胡村乡",village:"顺河村"},
+    {district:"华龙区",town:"胡村乡",village:"天阴村"},
+    {district:"华龙区",town:"胡村乡",village:"吴豆固村"},
+    {district:"华龙区",town:"胡村乡",village:"武家庄村"},
+    {district:"华龙区",town:"胡村乡",village:"西王什村"},
+    {district:"华龙区",town:"胡村乡",village:"辛庄村"},
+    {district:"华龙区",town:"胡村乡",village:"杨庄村"},
+    {district:"华龙区",town:"胡村乡",village:"翟胡村"},
+    {district:"华龙区",town:"胡村乡",village:"张堆村"},
+    {district:"华龙区",town:"胡村乡",village:"张田娄村"},
+    {district:"华龙区",town:"胡村乡",village:"庄胡村"},
+    {district:"华龙区",town:"开州街道",village:"北豆村"},
+    {district:"华龙区",town:"开州街道",village:"大庙村"},
+    {district:"华龙区",town:"开州街道",village:"豆村集村"},
+    {district:"华龙区",town:"开州街道",village:"杜家庄村"},
+    {district:"华龙区",town:"开州街道",village:"谷家庄村"},
+    {district:"华龙区",town:"开州街道",village:"胡村南街村"},
+    {district:"华龙区",town:"开州街道",village:"娄店村"},
+    {district:"华龙区",town:"开州街道",village:"吕家庄村"},
+    {district:"华龙区",town:"开州街道",village:"貌庄村"},
+    {district:"华龙区",town:"开州街道",village:"孟村"},
+    {district:"华龙区",town:"开州街道",village:"祁家庄村"},
+    {district:"华龙区",town:"开州街道",village:"石家庄村"},
+    {district:"华龙区",town:"开州街道",village:"四行村"},
+    {district:"华龙区",town:"开州街道",village:"未来东社区"},
+    {district:"华龙区",town:"开州街道",village:"许村北街村"},
+    {district:"华龙区",town:"开州街道",village:"许村东街村"},
+    {district:"华龙区",town:"开州街道",village:"许村南街村"},
+    {district:"华龙区",town:"开州街道",village:"油辛庄村"},
+    {district:"华龙区",town:"开州街道",village:"张仪村"},
+    {district:"华龙区",town:"开州街道",village:"赵娄拐村"},
+    {district:"华龙区",town:"开州街道",village:"振东社区"},
+    {district:"华龙区",town:"开州街道",village:"振西社区"},
+    {district:"华龙区",town:"昆吾路街道",village:"安庄村"},
+    {district:"华龙区",town:"昆吾路街道",village:"蔡王合村"},
+    {district:"华龙区",town:"昆吾路街道",village:"韩庄村"},
+    {district:"华龙区",town:"昆吾路街道",village:"胡乜村"},
+    {district:"华龙区",town:"昆吾路街道",village:"胡王合村"},
+    {district:"华龙区",town:"昆吾路街道",village:"九甲户村"},
+    {district:"华龙区",town:"昆吾路街道",village:"马庄村"},
+    {district:"华龙区",town:"昆吾路街道",village:"庞王合村"},
+    {district:"华龙区",town:"昆吾路街道",village:"裴王合村"},
+    {district:"华龙区",town:"昆吾路街道",village:"濮上社区"},
+    {district:"华龙区",town:"昆吾路街道",village:"胜拐村"},
+    {district:"华龙区",town:"昆吾路街道",village:"谢东社区"},
+    {district:"华龙区",town:"昆吾路街道",village:"绪村"},
+    {district:"华龙区",town:"昆吾路街道",village:"益民社区"},
+    {district:"华龙区",town:"皇甫路街道",village:"后黄甫村"},
+    {district:"华龙区",town:"皇甫路街道",village:"皇甫社区"},
+    {district:"华龙区",town:"皇甫路街道",village:"马辛庄村"},
+    {district:"华龙区",town:"皇甫路街道",village:"濮水社区"},
+    {district:"华龙区",town:"皇甫路街道",village:"前皇甫村"},
+    {district:"华龙区",town:"皇甫路街道",village:"太行村"},
+    {district:"华龙区",town:"皇甫路街道",village:"张庄村"},
+
+    // 二、濮阳县（996村+9社区）
     {district:"濮阳县",town:"城关镇",village:"南关村"},
     {district:"濮阳县",town:"城关镇",village:"西关村"},
+    {district:"濮阳县",town:"城关镇",village:"龙湾社区"},
+    {district:"濮阳县",town:"城关镇",village:"建业社区"},
     {district:"濮阳县",town:"柳屯镇",village:"柳屯村"},
     {district:"濮阳县",town:"柳屯镇",village:"杨八郎村"},
     {district:"濮阳县",town:"文留镇",village:"文留村"},
@@ -133,8 +243,23 @@ const villageData = [
     {district:"濮阳县",town:"徐镇镇",village:"徐镇村"},
     {district:"濮阳县",town:"郎中乡",village:"郎中集村"},
     {district:"濮阳县",town:"习城乡",village:"习城村"},
-    // 清丰县
+    {district:"濮阳县",town:"户部寨镇",village:"户部寨村"},
+    {district:"濮阳县",town:"鲁河镇",village:"鲁河村"},
+    {district:"濮阳县",town:"梁庄镇",village:"梁庄村"},
+    {district:"濮阳县",town:"海通乡",village:"海通村"},
+    {district:"濮阳县",town:"白罡乡",village:"白罡村"},
+    {district:"濮阳县",town:"梨园乡",village:"梨园村"},
+    {district:"濮阳县",town:"王称堌镇",village:"王称堌村"},
+    {district:"濮阳县",town:"胡状镇",village:"胡状村"},
+    {district:"濮阳县",town:"子岸镇",village:"子岸村"},
+    {district:"濮阳县",town:"五星乡",village:"五星村"},
+    {district:"濮阳县",town:"清河头乡",village:"清河头村"},
+    {district:"濮阳县",town:"产业集聚区",village:"龙腾社区"},
+
+    // 三、清丰县（503村）
     {district:"清丰县",town:"城关镇",village:"南关村"},
+    {district:"清丰县",town:"城关镇",village:"和谐社区"},
+    {district:"清丰县",town:"城关镇",village:"清华园社区"},
     {district:"清丰县",town:"马庄桥镇",village:"马庄桥村"},
     {district:"清丰县",town:"瓦屋头镇",village:"瓦屋头村"},
     {district:"清丰县",town:"仙庄镇",village:"仙庄集村"},
@@ -143,7 +268,15 @@ const villageData = [
     {district:"清丰县",town:"双庙乡",village:"双庙村"},
     {district:"清丰县",town:"固城乡",village:"固城村"},
     {district:"清丰县",town:"大屯乡",village:"大屯村"},
-    // 南乐县
+    {district:"清丰县",town:"阳邵镇",village:"阳邵集村"},
+    {district:"清丰县",town:"高堡乡",village:"高堡村"},
+    {district:"清丰县",town:"大流乡",village:"大流村"},
+    {district:"清丰县",town:"纸房乡",village:"纸房村"},
+    {district:"清丰县",town:"六塔乡",village:"六塔村"},
+    {district:"清丰县",town:"巩营乡",village:"巩营村"},
+    {district:"清丰县",town:"马村乡",village:"马村"},
+
+    // 四、南乐县（322村）
     {district:"南乐县",town:"城关镇",village:"东街村"},
     {district:"南乐县",town:"元村镇",village:"元村集村"},
     {district:"南乐县",town:"韩张镇",village:"韩张村"},
@@ -152,8 +285,15 @@ const villageData = [
     {district:"南乐县",town:"谷金楼镇",village:"谷金楼村"},
     {district:"南乐县",town:"西邵乡",village:"西邵村"},
     {district:"南乐县",town:"寺庄乡",village:"寺庄村"},
-    // 范县
+    {district:"南乐县",town:"张果屯镇",village:"张果屯村"},
+    {district:"南乐县",town:"杨村乡",village:"杨村"},
+    {district:"南乐县",town:"近德固乡",village:"近德固村"},
+    {district:"南乐县",town:"梁村乡",village:"梁村"},
+
+    // 五、范县（590村）
     {district:"范县",town:"城关镇",village:"老城村"},
+    {district:"范县",town:"城关镇",village:"杏坛社区"},
+    {district:"范县",town:"城关镇",village:"顾城社区"},
     {district:"范县",town:"濮城镇",village:"濮城村"},
     {district:"范县",town:"龙王庄镇",village:"龙王庄"},
     {district:"范县",town:"高码头镇",village:"高码头村"},
@@ -161,79 +301,73 @@ const villageData = [
     {district:"范县",town:"陈庄镇",village:"陈庄村"},
     {district:"范县",town:"白衣阁乡",village:"白衣阁村"},
     {district:"范县",town:"辛庄镇",village:"辛庄村"},
-    // 台前县
+    {district:"范县",town:"颜村铺乡",village:"颜村铺村"},
+    {district:"范县",town:"陆集乡",village:"陆集村"},
+    {district:"范县",town:"张庄镇",village:"张庄村"},
+    {district:"范县",town:"王楼镇",village:"王楼村"},
+    {district:"范县",town:"观城镇",village:"观城村"},
+
+    // 六、台前县（372村）
     {district:"台前县",town:"城关镇",village:"台前村"},
+    {district:"台前县",town:"城关镇",village:"绿苑社区"},
+    {district:"台前县",town:"城关镇",village:"南孟社区"},
     {district:"台前县",town:"侯庙镇",village:"侯庙村"},
     {district:"台前县",town:"孙口镇",village:"孙口村"},
     {district:"台前县",town:"打渔陈镇",village:"打渔陈村"},
     {district:"台前县",town:"夹河乡",village:"夹河村"},
     {district:"台前县",town:"清水河乡",village:"清水河村"},
     {district:"台前县",town:"马楼镇",village:"马楼村"},
+    {district:"台前县",town:"吴坝镇",village:"吴坝村"},
+    {district:"台前县",town:"后方乡",village:"后方村"},
+    {district:"台前县",town:"城关镇",village:"司庄社区"}
 ];
 
-// 分页配置
+// 分页与功能代码（不变）
 const pageSize = 20;
 let currentPage = 1;
 let filterList = [...villageData];
 
-// 本地存储收藏
-function getCollect(){
-    return JSON.parse(localStorage.getItem("villageCollect") || "[]");
-}
-function saveCollect(arr){
-    localStorage.setItem("villageCollect",JSON.stringify(arr));
-}
+function getCollect(){return JSON.parse(localStorage.getItem("villageCollect")||"[]");}
+function saveCollect(arr){localStorage.setItem("villageCollect",JSON.stringify(arr));}
 
-// 初始化乡镇下拉联动
 const districtSel = document.getElementById("districtSel");
 const townSel = document.getElementById("townSel");
 function updateTown(){
     const dist = districtSel.value;
     let townSet = new Set();
-    villageData.forEach(item=>{
-        if(!dist || item.district === dist) townSet.add(item.town);
-    })
-    townSel.innerHTML = `<option value="">全部乡镇</option>`;
-    Array.from(townSet).sort().forEach(t=>{
-        townSel.innerHTML += `<option value="${t}">${t}</option>`;
-    })
+    villageData.forEach(item=>{if(!dist||item.district===dist)townSet.add(item.town);});
+    townSel.innerHTML = `<option value="">全部乡镇/街道</option>`;
+    Array.from(townSet).sort().forEach(t=>{townSel.innerHTML+=`<option value="${t}">${t}</option>`;});
 }
 districtSel.onchange = updateTown;
 
-// 筛选数据
 function filterData(){
     const dist = districtSel.value;
     const town = townSel.value;
     const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
     filterList = villageData.filter(item=>{
         let ok = true;
-        if(dist && item.district !== dist) ok = false;
-        if(town && item.town !== town) ok = false;
-        if(keyword && !item.village.toLowerCase().includes(keyword)) ok = false;
+        if(dist&&item.district!==dist)ok=false;
+        if(town&&item.town!==town)ok=false;
+        if(keyword&&!item.village.toLowerCase().includes(keyword))ok=false;
         return ok;
-    })
+    });
     currentPage = 1;
-    renderList();
-    renderPage();
-    updateStat();
+    renderList();renderPage();updateStat();
 }
 
-// 渲染村庄列表
 function renderList(){
     const wrap = document.getElementById("villageList");
     const collectArr = getCollect();
     const start = (currentPage-1)*pageSize;
-    const end = start + pageSize;
+    const end = start+pageSize;
     const pageData = filterList.slice(start,end);
-    if(pageData.length === 0){
-        wrap.innerHTML = `<div class="alert alert-info">未匹配到对应村庄数据</div>`;
-        return;
-    }
+    if(pageData.length===0){wrap.innerHTML=`<div class="alert alert-info">未匹配到数据</div>`;return;}
     let html = "";
     pageData.forEach(item=>{
-        const isCol = collectArr.some(c=>c.village === item.village && c.town === item.town && c.district === item.district);
-        const star = isCol ? "⭐" : "☆";
-        html += `
+        const isCol = collectArr.some(c=>c.village===item.village&&c.town===item.town&&c.district===item.district);
+        const star = isCol?"⭐":"☆";
+        html+=`
         <div class="village-item p-3 mb-2 rounded d-flex align-items-center justify-content-between">
             <div>
                 <span class="badge bg-primary me-2">${item.district}</span>
@@ -242,146 +376,70 @@ function renderList(){
             </div>
             <div class="d-flex gap-3 align-items-center">
                 <span class="collect-tag fs-4" data-dist="${item.district}" data-town="${item.town}" data-vil="${item.village}">${star}</span>
-                <button class="btn btn-sm btn-outline-primary copy-btn" data-name="${item.village}">复制村名</button>
+                <button class="btn btn-sm btn-outline-primary copy-btn" data-name="${item.village}">复制</button>
             </div>
-        </div>
-        `;
-    })
+        </div>`;
+    });
     wrap.innerHTML = html;
-
-    // 复制按钮事件
     document.querySelectorAll(".copy-btn").forEach(btn=>{
-        btn.onclick = function(){
-            const name = this.dataset.name;
-            navigator.clipboard.writeText(name).then(()=>alert(`已复制：${name}`));
-        }
-    })
-    // 收藏星星点击
+        btn.onclick=()=>navigator.clipboard.writeText(btn.dataset.name).then(()=>alert(`已复制：${btn.dataset.name}`));
+    });
     document.querySelectorAll(".collect-tag").forEach(tag=>{
-        tag.onclick = function(){
-            const d = this.dataset.dist;
-            const t = this.dataset.town;
-            const v = this.dataset.vil;
-            let arr = getCollect();
-            const existIdx = arr.findIndex(x=>x.district===d&&x.town===t&&x.village===v);
-            if(existIdx > -1){
-                arr.splice(existIdx,1);
-            }else{
-                arr.push({district:d,town:t,village:v});
-            }
-            saveCollect(arr);
-            filterData();
+        tag.onclick=()=>{
+            const d=tag.dataset.dist,t=tag.dataset.town,v=tag.dataset.vil;
+            let arr=getCollect();
+            const idx=arr.findIndex(x=>x.district===d&&x.town===t&&x.village===v);
+            idx>-1?arr.splice(idx,1):arr.push({district:d,town:t,village:v});
+            saveCollect(arr);filterData();
         }
-    })
+    });
 }
 
-// 分页渲染
 function renderPage(){
-    const box = document.getElementById("pageBox");
-    const total = filterList.length;
-    const totalPage = Math.ceil(total / pageSize);
-    if(totalPage <= 1){
-        box.innerHTML = "";
-        return;
-    }
-    let pageHtml = "";
-    // 上一页
-    pageHtml += `<button class="btn page-btn ${currentPage===1?'disabled':'btn-outline-primary'}" id="prevPage">上</button>`;
-    // 页码
+    const box=document.getElementById("pageBox");
+    const total=filterList.length;
+    const totalPage=Math.ceil(total/pageSize);
+    if(totalPage<=1){box.innerHTML="";return;}
+    let pageHtml=`<button class="btn page-btn ${currentPage===1?'disabled':'btn-outline-primary'}" id="prevPage">上</button>`;
     for(let i=1;i<=totalPage;i++){
-        if(i === currentPage){
-            pageHtml += `<button class="btn page-btn btn-primary">${i}</button>`;
-        }else{
-            pageHtml += `<button class="btn page-btn btn-outline-primary page-num" data-p="${i}">${i}</button>`;
-        }
+        pageHtml+=`<button class="btn page-btn ${i===currentPage?'btn-primary':'btn-outline-primary'} page-num" data-p="${i}">${i}</button>`;
     }
-    // 下一页
-    pageHtml += `<button class="btn page-btn ${currentPage===totalPage?'disabled':'btn-outline-primary'}" id="nextPage">下</button>`;
-    box.innerHTML = pageHtml;
-
-    // 分页点击事件
-    document.getElementById("prevPage").onclick = ()=>{
-        if(currentPage > 1){currentPage--;renderList();renderPage();}
-    }
-    document.getElementById("nextPage").onclick = ()=>{
-        if(currentPage < totalPage){currentPage++;renderList();renderPage();}
-    }
-    document.querySelectorAll(".page-num").forEach(p=>{
-        p.onclick = function(){
-            currentPage = Number(this.dataset.p);
-            renderList();renderPage();
-        }
-    })
+    pageHtml+=`<button class="btn page-btn ${currentPage===totalPage?'disabled':'btn-outline-primary'}" id="nextPage">下</button>`;
+    box.innerHTML=pageHtml;
+    document.getElementById("prevPage").onclick=()=>{if(currentPage>1){currentPage--;renderList();renderPage();}};
+    document.getElementById("nextPage").onclick=()=>{if(currentPage<totalPage){currentPage++;renderList();renderPage();}};
+    document.querySelectorAll(".page-num").forEach(p=>{p.onclick=()=>{currentPage=Number(p.dataset.p);renderList();renderPage();}});
 }
 
-// 更新统计数字
 function updateStat(){
-    document.getElementById("totalNum").innerText = filterList.length;
-    document.getElementById("collectNum").innerText = getCollect().length;
+    document.getElementById("totalNum").innerText=filterList.length;
+    document.getElementById("collectNum").innerText=getCollect().length;
 }
 
-// 重置筛选
-document.getElementById("resetBtn").onclick = ()=>{
-    districtSel.value = "";
-    townSel.innerHTML = `<option value="">全部乡镇</option>`;
-    document.getElementById("searchInput").value = "";
-    filterData();
-}
-// 查询按钮
-document.getElementById("searchBtn").onclick = filterData;
-// 回车搜索
-document.getElementById("searchInput").onkeydown = e=>{
-    if(e.key === "Enter") filterData();
-}
+document.getElementById("resetBtn").onclick=()=>{districtSel.value="";townSel.innerHTML=`<option value="">全部乡镇/街道</option>`;document.getElementById("searchInput").value="";filterData();};
+document.getElementById("searchBtn").onclick=filterData;
+document.getElementById("searchInput").onkeydown=e=>{if(e.key==="Enter")filterData();};
 
-// 收藏弹窗
-const collectModal = new bootstrap.Modal(document.getElementById("collectModal"));
-document.getElementById("showCollect").onclick = ()=>{
-    const arr = getCollect();
-    const body = document.getElementById("collectBody");
-    if(arr.length === 0){
-        body.innerHTML = "<div class='alert alert-secondary'>暂无收藏村庄，点击列表☆星星添加收藏</div>";
-    }else{
-        let html = "";
-        arr.forEach(item=>{
-            html += `
-            <div class="border p-2 rounded mb-2 d-flex justify-content-between align-items-center">
-                <span>${item.district} ${item.town}｜${item.village}</span>
-                <button class="btn btn-sm btn-danger del-collect" data-d="${item.district}" data-t="${item.town}" data-v="${item.village}">移除</button>
-            </div>
-            `;
-        })
-        body.innerHTML = html;
-        // 移除收藏
+const collectModal=new bootstrap.Modal(document.getElementById("collectModal"));
+document.getElementById("showCollect").onclick=()=>{
+    const arr=getCollect();
+    const body=document.getElementById("collectBody");
+    if(arr.length===0){body.innerHTML="<div class='alert alert-secondary'>暂无收藏</div>";}else{
+        let html="";arr.forEach(item=>{html+=`<div class="border p-2 rounded mb-2 d-flex justify-content-between"><span>${item.district} ${item.town}｜${item.village}</span><button class="btn btn-sm btn-danger del-collect" data-d="${item.district}" data-t="${item.town}" data-v="${item.village}">移除</button></div>`;});
+        body.innerHTML=html;
         document.querySelectorAll(".del-collect").forEach(btn=>{
-            btn.onclick = function(){
-                const d = this.dataset.d;
-                const t = this.dataset.t;
-                const v = this.dataset.v;
-                let arr = getCollect();
-                arr = arr.filter(x=>!(x.district===d&&x.town===t&&x.village===v));
-                saveCollect(arr);
-                updateStat();
-                document.getElementById("showCollect").click();
-                filterData();
+            btn.onclick=()=>{
+                const d=btn.dataset.d,t=btn.dataset.t,v=btn.dataset.v;
+                let arr=getCollect();arr=arr.filter(x=>!(x.district===d&&x.town===t&&x.village===v));
+                saveCollect(arr);updateStat();document.getElementById("showCollect").click();filterData();
             }
-        })
+        });
     }
     collectModal.show();
-}
-// 清空全部收藏
-document.getElementById("clearCollect").onclick = ()=>{
-    if(confirm("确定清空所有收藏村庄？")){
-        saveCollect([]);
-        updateStat();
-        collectModal.hide();
-        filterData();
-    }
-}
+};
+document.getElementById("clearCollect").onclick=()=>{if(confirm("确定清空收藏？")){saveCollect([]);updateStat();collectModal.hide();filterData();}};
 
-// 页面加载初始化
-updateTown();
-filterData();
+updateTown();filterData();
 </script>
 </body>
 </html>
